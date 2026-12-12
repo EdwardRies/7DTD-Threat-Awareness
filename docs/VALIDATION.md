@@ -1,5 +1,9 @@
 # Validation
 
+## V3.5 compatibility build
+
+Version 0.2.2 was built against the V3.5.0 b16 dedicated-server assemblies with zero warnings or errors. All 134 automated checks passed. The packaged DLL references the V3.5 six-parameter `EntityBuffs.AddBuff` method, including its trailing string parameter. These checks cover compilation and binary compatibility at that call site. V3.5 gameplay acceptance remains pending.
+
 ## Automated checks
 
 Run from the repository root:
