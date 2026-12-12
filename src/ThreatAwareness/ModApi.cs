@@ -30,7 +30,7 @@ namespace ThreatAwareness
             ModEvents.PlayerDisconnected.RegisterHandler(OnDisconnect);
             ModEvents.EntityKilled.RegisterHandler(OnKilled);
             ModEvents.WorldShuttingDown.RegisterHandler(OnShutdown);
-            Log.Out("[ThreatAwareness] Registered v3.3 host handlers.");
+            Log.Out("[ThreatAwareness] Registered host handlers.");
         }
 
         private void OnStart(ref ModEvents.SGameStartDoneData data)

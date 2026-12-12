@@ -1,8 +1,8 @@
 # Threat Awareness
 
-A standalone C# accessibility mod for **7 Days to Die v3.3**, supporting singleplayer, locally hosted multiplayer, and dedicated servers. It shows nearby hostile proximity using four static vanilla buff icons. Local players are enabled automatically; remote players start with warnings **off** and can opt in with `/threat on`. No external services, database, Harmony patch, or dependency on another mod is used.
+A standalone C# accessibility mod for **7 Days to Die V3.5**, supporting singleplayer, locally hosted multiplayer, and dedicated servers. It shows nearby hostile proximity using four static vanilla buff icons. Local players are enabled automatically; remote players start with warnings **off** and can opt in with `/threat on`. No external services, database, Harmony patch, or dependency on another mod is used.
 
-Version 0.2.1 has been tested on a dedicated server and in a locally hosted game. See [docs/VALIDATION.md](docs/VALIDATION.md) for validation coverage and regression checklists. A missing indicator does not establish that an area is safe: detection covers eligible, currently loaded entities only.
+Version 0.2.2 targets V3.5. Build it with V3.5 game assemblies so the DLL binds the updated buff API. Version 0.2.1 was tested with V3.3 on a dedicated server and in a locally hosted game. See [docs/VALIDATION.md](docs/VALIDATION.md) for validation coverage and regression checklists. A missing indicator does not establish that an area is safe: detection covers eligible, currently loaded entities only.
 
 Download an installable ZIP from the [GitHub releases](https://github.com/EdwardRies/7DTD-Threat-Awareness/releases), or build it from source using the instructions below.
 
@@ -72,13 +72,13 @@ Changes write a flushed temporary file, then atomically replace the primary and 
 
 ## Build and package
 
-Requires a .NET SDK supporting `net10.0` tests, **.NET Framework 4.8 developer/reference assemblies**, PowerShell, and a licensed v3.3 game or dedicated-server installation. No game DLLs are redistributed. On Windows with prerequisites installed:
+Requires a .NET SDK supporting `net10.0` tests, **.NET Framework 4.8 developer/reference assemblies**, PowerShell, and a licensed V3.5 game or dedicated-server installation. No game DLLs are redistributed. On Windows with prerequisites installed:
 
 ```powershell
 .\build.ps1 -GameDir 'D:\Games\7DaysToDieServer'
 ```
 
-The script accepts either a game or dedicated-server installation, compiles against its assemblies, runs the tests, and creates `artifacts/0_ThreatAwareness/` and `artifacts/ThreatAwareness-0.2.1.zip`. The source assets remain under `Mods/ThreatAwareness/`; the build gives the installation folder its load-order prefix. Tests are a dependency-free executable; any failing assertion exits unsuccessfully. The game adapter is compiled against the real game DLL separately from its test harness.
+The script accepts either a game or dedicated-server installation, compiles against its assemblies, runs the tests, and creates `artifacts/0_ThreatAwareness/` and a versioned ZIP. The source assets remain under `Mods/ThreatAwareness/`; the build gives the installation folder its load-order prefix. Tests are a dependency-free executable; any failing assertion exits unsuccessfully. The game adapter is compiled against the real game DLL separately from its test harness.
 
 Supply your own installation path; no machine-specific path is configured in the project. To run the tests without a game installation:
 

@@ -4,7 +4,7 @@
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <AssemblyName>ThreatAwareness</AssemblyName>
-    <Version>0.2.1</Version>
+    <Version>0.2.2</Version>
     <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
   </PropertyGroup>
   <ItemGroup>
@@ -15,6 +15,6 @@
   </ItemGroup>
   <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">
     <Error Condition="'$(GameManagedDir)' == ''" Text="Set GameManagedDir to the game's Managed folder, or use build.ps1 -GameDir with your game or dedicated server installation path." />
-    <Error Condition="'$(GameManagedDir)' != '' and !Exists('$(GameManagedDir)/Assembly-CSharp.dll')" Text="Assembly-CSharp.dll was not found in GameManagedDir. A v3.3 game or dedicated server installation is required." />
+    <Error Condition="'$(GameManagedDir)' != '' and !Exists('$(GameManagedDir)/Assembly-CSharp.dll')" Text="Assembly-CSharp.dll was not found in GameManagedDir. Use a V3.5 game or dedicated server installation for the V3.5 package." />
   </Target>
 </Project>
